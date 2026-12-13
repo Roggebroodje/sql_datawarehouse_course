@@ -1,4 +1,23 @@
+/* 
+=========================================================================
+Stored Procedure: Load Silver Layer (Source -> Bronze -> Silver)
+=========================================================================
+Script Purpose:
+  This stored procedure loads data into the silver schema. Loading the 
+  data from the bronze layer. And cleaning and standardising the data.
+  It first truncates the tables.
+  Then loads the data
+  It uses the 'Bulk Insert' method to load the data. 
+  This method is faster (as it blocks the entire table) but other 
+  users will not be able to use the table during the load
 
+Paratmers:
+  None
+
+Usages:
+  To use the code script, run the command: EXEC silver.load_silver;
+=========================================================================
+*/
 
 CREATE OR ALTER PROCEDURE silver.load_silver AS
 BEGIN
